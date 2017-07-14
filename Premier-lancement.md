@@ -35,6 +35,25 @@ Il suffit d’exécuter seedbox.sh
 ```
 ./seedbox.sh
 ```
+## Sécurisation de portainer
+Se rendre sur le page https://<ADMIN_URL>/portainer et suivre les instructions pour choisir un mot de passe
+
+## Création de l'utilisateur ftp
+
+Lancer la commande
+```
+docker ps
+```
+pour trouver le nom du container ftp (probablement seedboxdocker_ftp_1)
+Se connecter en bash au docker 
+```
+docker exec -it seedboxdocker_ftp_1 /bin/bash
+```
+(remplacer le nom du docker si nécessaire)
+Ajouter l'utilisateur : 
+```
+pure-pw useradd steph -f /etc/pure-ftpd-passwd/pureftpd.passwd -m -u ftpuser -d /home/ftpusers/steph/data
+```
 
 
 

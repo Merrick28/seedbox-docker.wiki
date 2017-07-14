@@ -7,6 +7,10 @@ Faire un git clone
 git clone https://github.com/Merrick28/seedbox-docker.git
 cd seedbox-docker
 ```
+Copier le répertoire userskel avec son arborescence avec le nom du user que vous allez utiliser
+```
+cp -r userskel <mon_user>
+```
 
 ## Préparation des mots de passe
 Pour le premier utilisateur, lancer la commande
@@ -28,7 +32,7 @@ Les variables à modifier sont :
 
 ## Modifier le fichier docker-compose.yml
 Il faut renommer le nom d'utilisateur (steph) par le nom que vous avez choisi lors de la génération du mot de passe.
-Il faut aussi remplacer la variable ${passwd_steph} par ${passwd_username}
+Il faut aussi remplacer la variable ${passwd_steph} par ${passwd_mon_user}
 
 # Lancement
 Il suffit d’exécuter seedbox.sh
@@ -52,7 +56,7 @@ docker exec -it seedboxdocker_ftp_1 /bin/bash
 (remplacer le nom du docker si nécessaire)
 Ajouter l'utilisateur : 
 ```
-pure-pw useradd steph -f /etc/pure-ftpd-passwd/pureftpd.passwd -m -u ftpuser -d /home/ftpusers/steph/data
+pure-pw useradd mon_user -f /etc/pure-ftpd-passwd/pureftpd.passwd -m -u ftpuser -d /home/ftpusers/mon_user/data
 ```
 
 

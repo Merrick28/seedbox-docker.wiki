@@ -1,6 +1,6 @@
 # Documentation seedbox_docker
 
-### configuration
+### Configuration
 
 Editez le fichier seedbox.sh pour changer les variables selon votre configuation : 
 
@@ -11,4 +11,40 @@ Editez le fichier seedbox.sh pour changer les variables selon votre configuation
 * CONFIG_DIR : le dossier qui va contenir la configuration des outils commun (traefik, portainer, et pure-ftp)
 * DATA_DIR : le dossier qui recevra toutes les données utilisateur. Pour chaque utilisateur on créera un sous dossier, qui comprendra lui même un dossier config, et un dossier data
 
+### Premier lancement
 
+Il suffit de lancer
+```
+./seedbox.sh
+```
+
+Lors du premier lancement, il vous sera demandé de choisir un mot de passe pour l'utilisateur admin. C'est ce mot de passe qui permettra d'accéder à l'interface web de traefik (https://ADMIN_URL/)
+Une fois lancé, il faut se connecter sur portainer (https://ADMIN_URL/portainer) pour choisir un mot de passe admin
+
+### Ajout d'un utilisateur
+
+```
+./seedbox.sh --adduser USERNAME
+```
+Cette commande va créer tout le nécessaire pour l'utilisateur USERNAME et lancer les services associés.
+
+Les URL d'accès à ces services sont : 
+* rutorrent : https://BASE_URL/USERNAME_rutorrent
+* sickrage : https://BASE_URL/USERNAME/sickrage
+
+### Suppression d'un utilisateur
+
+```
+./seedbox.sh --deluser USERNAME
+```
+Supprime l'utilisateur (attention, pas de confirmation).
+Les répertoires config et data de l'utilisateur sont conservés.
+
+### Actions de démarrage
+
+```
+./seedbox.sh => équivaut à ./seedbox.sh --start
+./seedbox.sh --start => démarre tous les services
+./seedbox.sh --stop => arrête tous les services
+./seedbox.sh --restart => redémarre tous les services
+```

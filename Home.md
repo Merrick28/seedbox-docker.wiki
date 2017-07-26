@@ -48,3 +48,12 @@ Les répertoires config et data de l'utilisateur sont conservés.
 ./seedbox.sh --stop => arrête tous les services
 ./seedbox.sh --restart => redémarre tous les services
 ```
+
+### Gestion des quotas
+
+Par défaut, tous les téléchargements se font dans DATA_DIR. Si vous souhaitez ajouter des quotas à un utilisateur : 
+- avant de créer l'utilisateur via seedbox.sh
+- créer un lvm de la taille souhaitée
+- créer le répertoire DATA_DIR/USERNAME/data
+- monter le volume précédemment créé dans ce répertoire
+- lancer la création d'utilisateur via seedbox.sh

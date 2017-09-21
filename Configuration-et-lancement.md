@@ -1,5 +1,12 @@
 # Documentation seedbox_docker
 
+### Prerequis
+
+Votre machine doit contenir : 
+ - docker
+ - docker-compose
+ - htpasswd (peut être installé avec httpd-utils pour RedHat/Centos ou apache2-utils pour Debian/Ubuntu)
+
 ### Configuration
 
 Editez le fichier seedbox.sh pour changer les variables selon votre configuation : 

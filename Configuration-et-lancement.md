@@ -47,7 +47,10 @@ Une fois lancé, il faut se connecter sur portainer (https://ADMIN_URL/portainer
 ```
 ./seedbox.sh --adduser USERNAME
 ```
-Cette commande va créer tout le nécessaire pour l'utilisateur USERNAME et lancer les services associés.
+Cette commande va créer tout le nécessaire pour l'utilisateur USERNAME. Vous devrez relancer le server avec la commande
+```
+./seedbox.sh --restart
+```
 
 Les URL d'accès à ces services sont : 
 * rutorrent : https://BASE_URL/USERNAME_rutorrent
@@ -60,6 +63,10 @@ Les URL d'accès à ces services sont :
 ```
 Supprime l'utilisateur (attention, pas de confirmation).
 Les répertoires config et data de l'utilisateur sont conservés.
+Vous devrez relancer le server avec la commande
+```
+./seedbox.sh --restart
+```
 
 ### Actions de démarrage
 
@@ -68,6 +75,17 @@ Les répertoires config et data de l'utilisateur sont conservés.
 ./seedbox.sh --start => démarre tous les services
 ./seedbox.sh --stop => arrête tous les services
 ./seedbox.sh --restart => redémarre tous les services
+```
+
+### Mise à jour des containers
+
+Pour mettre à jour tous les containers dans la dernière version disponible, vous pouvez utiliser la commande
+```
+./seedbox.sh --maj
+```
+Vous devrez relancer le server avec la commande
+```
+./seedbox.sh --restart
 ```
 
 ### Gestion des quotas

@@ -6,10 +6,20 @@ Votre machine doit contenir :
  - docker
  - docker-compose
  - htpasswd (peut être installé avec httpd-utils pour RedHat/Centos ou apache2-utils pour Debian/Ubuntu)
+ - le user qui va lancer la commande doit être dans le groupe docker
+
+Pour Ubuntu 16.10 : 
+```
+sudo apt-get update
+sudo apt-get install -y docker.io apache2-utils docker-compose
+sudo usermod -aG docker $USER
+```
+
+ - une fois le user ajouté dans le groupe docker, vous devez vous déloguer/reloguer pour appliquer le changement
 
 ### Configuration
 
-Editez le fichier seedbox.sh pour changer les variables selon votre configuation : 
+Editez le fichier seedbox.sh pour changer les variables selon votre configuration : 
 
 * BASE_URL : L'URL de base qui servira de point d'entrée pour vos utilisateurs
 * ADMIN_URL : L'URL d'administration. Uniquement utilisée pour accéder au frontend traefik et portainer
@@ -26,7 +36,7 @@ Il suffit de lancer
 ```
 
 Lors du premier lancement, il vous sera demandé de choisir un mot de passe pour l'utilisateur admin. C'est ce mot de passe qui permettra d'accéder à l'interface web de traefik (https://ADMIN_URL/)
-Une fois lancé, il faut se connecter sur portainer (https://ADMIN_URL/portainer) pour choisir un mot de passe admin
+Une fois lancé, il faut se connecter sur portainer (https://ADMIN_URL/portainer) pour choisir un mot de passe admin.
 
 ### Ajout d'un utilisateur
 

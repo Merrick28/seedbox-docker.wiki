@@ -19,7 +19,11 @@ sudo usermod -aG docker $USER
 
 ### Configuration
 
-Editez le fichier seedbox.sh pour changer les variables selon votre configuration : 
+Copier le fichier vars-default en vars
+```
+cp vars-default vars
+```
+Editez le selon vos besoins
 
 * BASE_URL : L'URL de base qui servira de point d'entrée pour vos utilisateurs
 * ADMIN_URL : L'URL d'administration. Uniquement utilisée pour accéder au frontend traefik et portainer

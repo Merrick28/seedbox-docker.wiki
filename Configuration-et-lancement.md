@@ -42,6 +42,8 @@ Il suffit de lancer
 Lors du premier lancement, il vous sera demandé de choisir un mot de passe pour l'utilisateur admin. C'est ce mot de passe qui permettra d'accéder à l'interface web de traefik (https://ADMIN_URL/)
 Une fois lancé, il faut se connecter sur portainer (https://ADMIN_URL/portainer) pour choisir un mot de passe admin.
 
+## Mode non interactif
+
 ### Ajout d'un utilisateur
 
 ```
@@ -54,7 +56,9 @@ Cette commande va créer tout le nécessaire pour l'utilisateur USERNAME. Vous d
 
 Les URL d'accès à ces services sont : 
 * rutorrent : https://BASE_URL/USERNAME_rutorrent
-* sickrage : https://BASE_URL/USERNAME/sickrage
+* sickrage : https://BASE_URL/USERNAME_sickrage
+* medusa : https://BASE_URL/USERNAME_medusa
+* couchpotato: https://BASE_URL/USERNAME_couchpotato
 
 ### Suppression d'un utilisateur
 

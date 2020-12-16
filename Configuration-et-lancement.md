@@ -5,8 +5,10 @@
 Votre machine doit contenir : 
  - docker (doc pour ubuntu ici : https://docs.docker.com/engine/install/ubuntu/ et pour debian : https://docs.docker.com/engine/install/debian/)
  - docker-compose 
-    - sudo curl -L "https://github.com/docker/compose/releases/download/1.27.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-    - chmod +x /usr/local/bin/docker-compose
+```
+sudo curl -L "https://github.com/docker/compose/releases/download/1.27.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+chmod +x /usr/local/bin/docker-compose
+```
  - htpasswd (peut être installé avec httpd-utils pour RedHat/Centos ou apache2-utils pour Debian/Ubuntu)
  - le user qui va lancer la commande doit être dans le groupe docker
     - usermod -aG docker ${USER}

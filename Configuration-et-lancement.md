@@ -11,7 +11,9 @@ chmod +x /usr/local/bin/docker-compose
 ```
  - htpasswd (peut être installé avec httpd-utils pour RedHat/Centos ou apache2-utils pour Debian/Ubuntu)
  - le user qui va lancer la commande doit être dans le groupe docker
-    - usermod -aG docker ${USER}
+```
+usermod -aG docker ${USER}
+```
  - une fois le user ajouté dans le groupe docker, vous devez vous déloguer/reloguer pour appliquer le changement
  - régler son dns pour faire pointer deux domaines (ou sous domaines) vers l'ip de votre serveur (par exemple administration.mondomaine.com et seedbox.mondomaine.com)
 
@@ -44,6 +46,8 @@ Il suffit de lancer
 ```
 ./seedbox.sh
 ```
+
+ATTENTION ! Le script peut être lancé par un user classique appartenant au groupe docker. Il est conseillé d'éviter de le lancer depuis root.
 
 Lors du premier lancement, il vous sera demandé de choisir un mot de passe pour l'utilisateur admin. C'est ce mot de passe qui permettra d'accéder à l'interface web de traefik (https://ADMIN_URL/)
 Une fois lancé, il faut se connecter sur portainer (https://ADMIN_URL/portainer) pour choisir un mot de passe admin. Cette opération doit être réalisée rapidement, sinon portainer reste ouvert et sans protection.
